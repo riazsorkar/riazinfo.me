@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shakawat Hosen Riaz — Full-stack Developer</title>
+<meta name="description" content="Full-stack developer building web applications with React and Node.js.">
+
+<meta property="og:title" content="Shakawat Hosen Riaz — Full-stack Developer">
+<meta property="og:description" content="Full-stack developer building web applications with React and Node.js.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://riazinfo.me">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #fcfcfa;
+    --surface: #ffffff;
+    --text: #1c1c1a;
+    --muted: #6f6f68;
+    --faint: #9a9a92;
+    --line: #e6e6e0;
+    --accent: #2f6f5e;
+    --accent-soft: #e8f1ee;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #111110;
+    --surface: #191918;
+    --text: #ececea;
+    --muted: #9c9c95;
+    --faint: #6a6a64;
+    --line: #2a2a28;
+    --accent: #7fbfa8;
+    --accent-soft: #1b2b26;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111110;
+      --surface: #191918;
+      --text: #ececea;
+      --muted: #9c9c95;
+      --faint: #6a6a64;
+      --line: #2a2a28;
+      --accent: #7fbfa8;
+      --accent-soft: #1b2b26;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .3s ease, color .3s ease;
+  }
+
+  .wrap {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ---------- theme toggle ---------- */
+
+  .toggle {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 10;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .toggle:hover { color: var(--text); border-color: var(--faint); transform: scale(1.06); }
+  .toggle svg { width: 1.05rem; height: 1.05rem; }
+  .toggle .moon { display: none; }
+  :root[data-theme="dark"] .toggle .sun { display: none; }
+  :root[data-theme="dark"] .toggle .moon { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .toggle .sun { display: none; }
+    :root:not([data-theme="light"]) .toggle .moon { display: block; }
+  }
+
+  /* ---------- hero ---------- */
+
+  header {
+    padding: 7rem 0 4rem;
+  }
+
+  .eyebrow {
+    font-size: .8125rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 1.25rem;
+  }
+
+  h1 {
+    font-family: Newsreader, Georgia, serif;
+    font-size: clamp(2.5rem, 7vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: .75rem;
+  }
+
+  .role {
+    font-size: 1.125rem;
+    color: var(--muted);
+    margin-bottom: 1.75rem;
+  }
+
+  .bio {
+    font-size: 1.0625rem;
+    color: var(--muted);
+    max-width: 34rem;
+  }
+  .bio strong { color: var(--text); font-weight: 500; }
+
+  /* ---------- links row ---------- */
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 2rem;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .4rem .85rem;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-size: .875rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+  }
+  .links a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .links svg { width: .9rem; height: .9rem; }
+
+  /* ---------- sections ---------- */
+
+  section { padding: 3rem 0; }
+
+  h2 {
+    font-size: .8125rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding-bottom: .75rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* ---------- projects ---------- */
+
+  .project {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 1.25rem;
+    margin: 0 -1.25rem;
+    border-radius: .625rem;
+    transition: background-color .2s ease;
+  }
+  .project:hover { background: var(--surface); }
+  .project + .project { margin-top: .5rem; }
+
+  .project-head {
+    display: flex;
+    align-items: baseline;
+    gap: .625rem;
+    margin-bottom: .375rem;
+  }
+
+  .project h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .project:hover h3 { color: var(--accent); }
+
+  .arrow {
+    color: var(--faint);
+    font-size: .875rem;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .project:hover .arrow { opacity: 1; transform: translateX(0); }
+
+  .project p {
+    font-size: .9375rem;
+    color: var(--muted);
+    margin-bottom: .75rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+  }
+
+  .tag {
+    font-size: .75rem;
+    padding: .1875rem .5rem;
+    border-radius: .25rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ---------- skills ---------- */
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1.75rem;
+  }
+
+  .skill-group h3 {
+    font-size: .8125rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: .5rem;
+  }
+
+  .skill-group ul {
+    list-style: none;
+    font-size: .9375rem;
+    color: var(--muted);
+  }
+  .skill-group li { padding: .125rem 0; }
+
+  /* ---------- contact ---------- */
+
+  .contact p {
+    font-size: 1.0625rem;
+    color: var(--muted);
+    max-width: 32rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .625rem 1.25rem;
+    border-radius: 100px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: .9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .cta:hover { opacity: .88; transform: translateY(-1px); }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--line);
+    margin-top: 2rem;
+    font-size: .875rem;
+    color: var(--faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  footer a { color: var(--faint); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* ---------- reveal on scroll ---------- */
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<button class="toggle" id="themeToggle" aria-label="Toggle dark mode">
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+  </svg>
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>
+  </svg>
+</button>
+
+<div class="wrap">
+
+  <!-- CHANGE ME: name, role, bio -->
+  <header>
+    <p class="eyebrow">Dhaka, Bangladesh</p>
+    <h1>Shakawat Hosen Riaz</h1>
+    <p class="role">Full-stack Developer</p>
+    <p class="bio">
+      I build web applications that people actually use — mostly with
+      <strong>React</strong> on the front and <strong>Node.js</strong> behind it.
+      Currently studying computer science and shipping side projects to learn
+      what tutorials can't teach.
+    </p>
+
+    <!-- CHANGE ME: your real links -->
+    <nav class="links">
+      <a href="https://github.com/riazsorkar">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/YOUR-USERNAME">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zM9 8.98h3.8v1.64h.06c.53-1 1.83-2.06 3.76-2.06 4.02 0 4.76 2.65 4.76 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.16 1.46-2.16 2.96v5.7H9v-12z"/></svg>
+        LinkedIn
+      </a>
+      <a href="mailto:you@riazinfo.me">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+        Email
+      </a>
+      <a href="/resume.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+        Résumé
+      </a>
+    </nav>
+  </header>
+
+  <!-- CHANGE ME: your real projects -->
+  <section class="reveal">
+    <h2>Selected Work</h2>
+
+    <a class="project" href="https://github.com/riazsorkar/rentu">
+      <div class="project-head">
+        <h3>Rentu</h3>
+        <span class="arrow">→</span>
+      </div>
+      <p>
+        A rental management platform for property owners — tenant records,
+        rent tracking, SMS notifications, and subscription billing. Handles
+        bilingual Bangla/English content throughout.
+      </p>
+      <div class="tags">
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">SMS Gateway</span>
+      </div>
+    </a>
+
+    <a class="project" href="https://github.com/riazsorkar/project-two">
+      <div class="project-head">
+        <h3>Project Two</h3>
+        <span class="arrow">→</span>
+      </div>
+      <p>
+        One sentence on what it does, then one on what was interesting to
+        build. Reviewers read the first line and skim the rest — put the
+        substance up front.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">FastAPI</span>
+      </div>
+    </a>
+
+    <a class="project" href="https://github.com/riazsorkar/project-three">
+      <div class="project-head">
+        <h3>Project Three</h3>
+        <span class="arrow">→</span>
+      </div>
+      <p>
+        Three solid projects beat ten half-finished ones. If a project has a
+        live demo, link it here rather than the repo.
+      </p>
+      <div class="tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">Docker</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- CHANGE ME: your real skills -->
+  <section class="reveal">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill-group">
+        <h3>Frontend</h3>
+        <ul>
+          <li>React</li>
+          <li>JavaScript / TypeScript</li>
+          <li>HTML &amp; CSS</li>
+          <li>Vite</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Backend</h3>
+        <ul>
+          <li>Node.js / Express</li>
+          <li>PostgreSQL</li>
+          <li>REST APIs</li>
+          <li>Python</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <ul>
+          <li>Git &amp; GitHub</li>
+          <li>Docker</li>
+          <li>Linux</li>
+          <li>Figma</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact reveal">
+    <h2>Contact</h2>
+    <p>
+      Open to internships and freelance work. The fastest way to reach me is
+      email — I reply within a day or two.
+    </p>
+    <a class="cta" href="mailto:you@riazinfo.me">
+      Get in touch
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> Shakawat Hosen Riaz</span>
+    <span>Built by hand · <a href="https://github.com/riazsorkar/riazinfo.me">Source</a></span>
+  </footer>
+
+</div>
+
+<script>
+  // Theme: explicit choice wins over the OS setting, and survives reloads.
+  const root = document.documentElement;
+  const stored = localStorage.getItem('theme');
+  if (stored) root.setAttribute('data-theme', stored);
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark'
+      || (!root.hasAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
