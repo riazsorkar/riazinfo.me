@@ -49,10 +49,15 @@ nslookup riazinfo.me
 
 ## Before going live
 
-Every spot needing your details is marked `CHANGE ME` in `index.html`:
+Content, hero photo, and résumé are all in place.
 
-- Name, role, location, bio
-- `YOUR-USERNAME` in the GitHub, LinkedIn, and source links
-- `you@riazinfo.me` in both email links
-- Projects, tags, and skills
-- Drop a `resume.pdf` in this folder, or remove the Résumé link
+`riaz.jpg` is a 400×400 crop. To swap it, keep it square and face-centred — the hero
+renders it in a circle. If the file is ever absent the hero falls back to an "SR"
+initials circle rather than a broken image.
+
+`resume.pdf` is linked from the hero with `download`. Re-export it here whenever the
+CV changes — nothing regenerates it automatically.
+
+Also worth checking: the three project cards all point at the GitHub profile rather
+than individual repos. Swap in the real repo URLs (and the rental platform's live
+demo) once they're public.

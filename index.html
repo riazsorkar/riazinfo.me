@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shakawat Hosen Riaz — Full-stack Developer</title>
-<meta name="description" content="Full-stack developer building web applications with React and Node.js.">
+<title>Md. Shakawat Hosen Riaz — Software Engineer</title>
+<meta name="description" content="Associate Software Engineer at Brain Station 23. Full-stack development with .NET, ASP.NET Core, React, and Docker.">
+<meta name="author" content="Md. Shakawat Hosen Riaz">
 
-<meta property="og:title" content="Shakawat Hosen Riaz — Full-stack Developer">
-<meta property="og:description" content="Full-stack developer building web applications with React and Node.js.">
+<meta property="og:title" content="Md. Shakawat Hosen Riaz — Software Engineer">
+<meta property="og:description" content="Associate Software Engineer at Brain Station 23. Full-stack development with .NET, ASP.NET Core, React, and Docker.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riazinfo.me">
+<meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
   :root {
@@ -25,6 +28,7 @@
     --line: #e6e6e0;
     --accent: #2f6f5e;
     --accent-soft: #e8f1ee;
+    --shadow: 0 1px 2px rgba(28,28,26,.04), 0 8px 24px rgba(28,28,26,.05);
   }
 
   :root[data-theme="dark"] {
@@ -36,6 +40,7 @@
     --line: #2a2a28;
     --accent: #7fbfa8;
     --accent-soft: #1b2b26;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -48,6 +53,7 @@
       --line: #2a2a28;
       --accent: #7fbfa8;
       --accent-soft: #1b2b26;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
     }
   }
 
@@ -66,10 +72,27 @@
   }
 
   .wrap {
-    max-width: 42rem;
+    max-width: 44rem;
     margin: 0 auto;
     padding: 0 1.5rem;
   }
+
+  a { color: var(--accent); }
+
+  /* ---------- skip link ---------- */
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: .5rem 1rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: .375rem;
+    z-index: 20;
+  }
+  .skip:focus { left: 1rem; top: 1rem; }
 
   /* ---------- theme toggle ---------- */
 
@@ -101,8 +124,30 @@
 
   /* ---------- hero ---------- */
 
-  header {
-    padding: 7rem 0 4rem;
+  header { padding: 6rem 0 3.5rem; }
+
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .avatar {
+    flex: none;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-family: Newsreader, Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: .02em;
   }
 
   .eyebrow {
@@ -110,30 +155,47 @@
     letter-spacing: .08em;
     text-transform: uppercase;
     color: var(--faint);
-    margin-bottom: 1.25rem;
+    margin-bottom: .625rem;
   }
 
   h1 {
     font-family: Newsreader, Georgia, serif;
-    font-size: clamp(2.5rem, 7vw, 3.5rem);
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -.02em;
-    margin-bottom: .75rem;
+    margin-bottom: .5rem;
   }
 
   .role {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     color: var(--muted);
-    margin-bottom: 1.75rem;
+  }
+  .role strong { color: var(--text); font-weight: 500; }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .8125rem;
+    color: var(--muted);
+    margin-top: .625rem;
+  }
+  .dot {
+    width: .4rem;
+    height: .4rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
   }
 
   .bio {
     font-size: 1.0625rem;
     color: var(--muted);
-    max-width: 34rem;
+    max-width: 36rem;
   }
   .bio strong { color: var(--text); font-weight: 500; }
+  .bio + .bio { margin-top: .875rem; }
 
   /* ---------- links row ---------- */
 
@@ -165,7 +227,7 @@
 
   /* ---------- sections ---------- */
 
-  section { padding: 3rem 0; }
+  section { padding: 2.75rem 0; }
 
   h2 {
     font-size: .8125rem;
@@ -176,6 +238,84 @@
     padding-bottom: .75rem;
     margin-bottom: 2rem;
     border-bottom: 1px solid var(--line);
+  }
+
+  /* ---------- experience ---------- */
+
+  .job {
+    position: relative;
+    padding-left: 1.5rem;
+    padding-bottom: 2rem;
+  }
+  .job:last-child { padding-bottom: 0; }
+
+  .job::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .55rem;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--accent);
+  }
+  .job::after {
+    content: "";
+    position: absolute;
+    left: .22rem;
+    top: 1.3rem;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .job:last-child::after { display: none; }
+
+  .job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .job h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+
+  .job-date {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: .75rem;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  .job-org {
+    font-size: .9375rem;
+    color: var(--muted);
+    margin-bottom: .625rem;
+  }
+
+  .job ul {
+    list-style: none;
+    font-size: .9375rem;
+    color: var(--muted);
+  }
+  .job li {
+    position: relative;
+    padding-left: .9rem;
+    padding-block: .1rem;
+  }
+  .job li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .8em;
+    width: .25rem;
+    height: 1px;
+    background: var(--faint);
   }
 
   /* ---------- projects ---------- */
@@ -205,6 +345,13 @@
     letter-spacing: -.01em;
   }
   .project:hover h3 { color: var(--accent); }
+
+  .project-year {
+    margin-left: auto;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: .75rem;
+    color: var(--faint);
+  }
 
   .arrow {
     color: var(--faint);
@@ -240,7 +387,7 @@
 
   .skills {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
     gap: 1.75rem;
   }
 
@@ -258,12 +405,49 @@
   }
   .skill-group li { padding: .125rem 0; }
 
+  /* ---------- education + certs ---------- */
+
+  .card {
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: .625rem;
+    background: var(--surface);
+  }
+  .card + .card { margin-top: .625rem; }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .card h3 {
+    font-size: .9375rem;
+    font-weight: 600;
+  }
+  .card p {
+    font-size: .875rem;
+    color: var(--muted);
+  }
+  .card .job-date { font-size: .75rem; }
+
+  a.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  a.card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  a.card:hover h3 { color: var(--accent); }
+
   /* ---------- contact ---------- */
 
   .contact p {
     font-size: 1.0625rem;
     color: var(--muted);
-    max-width: 32rem;
+    max-width: 34rem;
     margin-bottom: 1.5rem;
   }
 
@@ -281,6 +465,17 @@
     transition: opacity .2s ease, transform .2s ease;
   }
   .cta:hover { opacity: .88; transform: translateY(-1px); }
+
+  .contact-meta {
+    margin-top: 1.5rem;
+    font-size: .875rem;
+    color: var(--faint);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem 1.25rem;
+  }
+  .contact-meta a { color: var(--muted); text-decoration: none; }
+  .contact-meta a:hover { color: var(--accent); }
 
   /* ---------- footer ---------- */
 
@@ -307,6 +502,12 @@
   }
   .reveal.in { opacity: 1; transform: none; }
 
+  @media (max-width: 30rem) {
+    header { padding-top: 4.5rem; }
+    .intro { gap: 1.125rem; }
+    .avatar { width: 4.25rem; height: 4.25rem; font-size: 1.35rem; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
     html { scroll-behavior: auto; }
@@ -315,6 +516,8 @@
 </style>
 </head>
 <body>
+
+<a class="skip" href="#main">Skip to content</a>
 
 <button class="toggle" id="themeToggle" aria-label="Toggle dark mode">
   <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -328,141 +531,257 @@
 
 <div class="wrap">
 
-  <!-- CHANGE ME: name, role, bio -->
   <header>
-    <p class="eyebrow">Dhaka, Bangladesh</p>
-    <h1>Shakawat Hosen Riaz</h1>
-    <p class="role">Full-stack Developer</p>
+    <div class="intro">
+      <img class="avatar" id="avatar" src="riaz.jpg" alt="Md. Shakawat Hosen Riaz" width="88" height="88">
+      <div>
+        <p class="eyebrow">Dhaka, Bangladesh</p>
+        <h1>Shakawat Hosen Riaz</h1>
+        <p class="role">Associate Software Engineer at <strong>Brain Station 23</strong></p>
+        <p class="status"><span class="dot"></span> Open to interesting backend work</p>
+      </div>
+    </div>
+
     <p class="bio">
-      I build web applications that people actually use — mostly with
-      <strong>React</strong> on the front and <strong>Node.js</strong> behind it.
-      Currently studying computer science and shipping side projects to learn
-      what tutorials can't teach.
+      I build and ship full-stack web features — mostly <strong>C#</strong> and
+      <strong>ASP.NET Core</strong> on the backend, <strong>React</strong> on the front,
+      and <strong>Docker</strong> to get it all deployed. I care about clean architecture,
+      tests that actually catch things, and code the next person can read.
+    </p>
+    <p class="bio">
+      Day to day that means REST APIs, Entity Framework Core, nopCommerce plugins, and
+      sprint-based delivery with a team that moves fast.
     </p>
 
-    <!-- CHANGE ME: your real links -->
     <nav class="links">
       <a href="https://github.com/riazsorkar">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>
         GitHub
       </a>
-      <a href="https://linkedin.com/in/YOUR-USERNAME">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zM9 8.98h3.8v1.64h.06c.53-1 1.83-2.06 3.76-2.06 4.02 0 4.76 2.65 4.76 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.16 1.46-2.16 2.96v5.7H9v-12z"/></svg>
+      <a href="https://linkedin.com/in/riazsorkar">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zM9 8.98h3.8v1.64h.06c.53-1 1.83-2.06 3.76-2.06 4.02 0 4.76 2.65 4.76 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.16 1.46-2.16 2.96v5.7H9v-12z"/></svg>
         LinkedIn
       </a>
-      <a href="mailto:you@riazinfo.me">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+      <a href="mailto:riazsorkar709@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
         Email
       </a>
-      <a href="/resume.pdf">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+      <a href="resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
         Résumé
       </a>
     </nav>
   </header>
 
-  <!-- CHANGE ME: your real projects -->
+  <main id="main">
+
+  <section class="reveal">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Associate Software Engineer</h3>
+        <span class="job-date">Jan 2026 — Present</span>
+      </div>
+      <p class="job-org">Brain Station 23 Ltd. · Dhaka</p>
+      <ul>
+        <li>Build and ship full-stack web features across frontend and backend using modern frameworks and REST APIs</li>
+        <li>Design and implement testing strategies spanning unit, smoke, and end-to-end coverage</li>
+        <li>Deploy containerized applications with Docker across development and production</li>
+        <li>Work in Agile and Scrum with sprint-based delivery</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Trainee Software Engineer</h3>
+        <span class="job-date">Jun 2025 — Dec 2025</span>
+      </div>
+      <p class="job-org">Brain Station 23 Ltd. · Dhaka</p>
+      <ul>
+        <li>Developed backend services using C#, .NET Core, and Entity Framework Core</li>
+        <li>Built nopCommerce plugins and RESTful APIs documented with Swagger</li>
+        <li>Optimized MySQL and SQL Server databases and handled Flyway migrations</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="reveal">
     <h2>Selected Work</h2>
 
-    <a class="project" href="https://github.com/riazsorkar/rentu">
+    <a class="project" href="https://github.com/riazsorkar">
       <div class="project-head">
-        <h3>Rentu</h3>
+        <h3>Rental Management Platform</h3>
         <span class="arrow">→</span>
+        <span class="project-year">2026</span>
       </div>
       <p>
-        A rental management platform for property owners — tenant records,
-        rent tracking, SMS notifications, and subscription billing. Handles
-        bilingual Bangla/English content throughout.
+        Full-stack platform with JWT authentication, role-based access, and a clean
+        layered architecture. Automated billing uses BigDecimal precision so financial
+        calculations never drift, and the whole thing is Dockerized for dev and production.
       </p>
       <div class="tags">
+        <span class="tag">Java 21</span>
+        <span class="tag">Spring Boot</span>
         <span class="tag">React</span>
-        <span class="tag">Node.js</span>
         <span class="tag">PostgreSQL</span>
-        <span class="tag">SMS Gateway</span>
-      </div>
-    </a>
-
-    <a class="project" href="https://github.com/riazsorkar/project-two">
-      <div class="project-head">
-        <h3>Project Two</h3>
-        <span class="arrow">→</span>
-      </div>
-      <p>
-        One sentence on what it does, then one on what was interesting to
-        build. Reviewers read the first line and skim the rest — put the
-        substance up front.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">FastAPI</span>
-      </div>
-    </a>
-
-    <a class="project" href="https://github.com/riazsorkar/project-three">
-      <div class="project-head">
-        <h3>Project Three</h3>
-        <span class="arrow">→</span>
-      </div>
-      <p>
-        Three solid projects beat ten half-finished ones. If a project has a
-        live demo, link it here rather than the repo.
-      </p>
-      <div class="tags">
-        <span class="tag">JavaScript</span>
         <span class="tag">Docker</span>
+      </div>
+    </a>
+
+    <a class="project" href="https://github.com/riazsorkar">
+      <div class="project-head">
+        <h3>Library Management System</h3>
+        <span class="arrow">→</span>
+        <span class="project-year">2025</span>
+      </div>
+      <p>
+        Web-based system for book tracking, user management, and borrowing workflows,
+        secured with JWT. Built on clean architecture with the Repository Pattern and
+        RESTful APIs throughout.
+      </p>
+      <div class="tags">
+        <span class="tag">ASP.NET Core</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">EF Core</span>
+        <span class="tag">JWT</span>
+      </div>
+    </a>
+
+    <a class="project" href="https://github.com/riazsorkar">
+      <div class="project-head">
+        <h3>Lookbook Hotspot Widget</h3>
+        <span class="arrow">→</span>
+        <span class="project-year">2025</span>
+      </div>
+      <p>
+        A nopCommerce plugin adding interactive product hotspots and a responsive slider,
+        with an admin panel and caching to keep page loads fast.
+      </p>
+      <div class="tags">
+        <span class="tag">C#</span>
+        <span class="tag">ASP.NET Core MVC</span>
+        <span class="tag">nopCommerce</span>
       </div>
     </a>
   </section>
 
-  <!-- CHANGE ME: your real skills -->
   <section class="reveal">
     <h2>Skills</h2>
     <div class="skills">
       <div class="skill-group">
+        <h3>Backend</h3>
+        <ul>
+          <li>C# / .NET</li>
+          <li>ASP.NET Core &amp; MVC</li>
+          <li>Entity Framework Core</li>
+          <li>REST APIs · Swagger</li>
+          <li>JWT Authentication</li>
+        </ul>
+      </div>
+      <div class="skill-group">
         <h3>Frontend</h3>
         <ul>
           <li>React</li>
-          <li>JavaScript / TypeScript</li>
-          <li>HTML &amp; CSS</li>
-          <li>Vite</li>
+          <li>JavaScript</li>
+          <li>HTML5 &amp; CSS3</li>
+          <li>Tailwind CSS</li>
         </ul>
       </div>
       <div class="skill-group">
-        <h3>Backend</h3>
+        <h3>Databases</h3>
         <ul>
-          <li>Node.js / Express</li>
+          <li>MySQL</li>
           <li>PostgreSQL</li>
-          <li>REST APIs</li>
-          <li>Python</li>
+          <li>MongoDB</li>
+          <li>Firebase</li>
         </ul>
       </div>
       <div class="skill-group">
-        <h3>Tools</h3>
+        <h3>Testing</h3>
         <ul>
-          <li>Git &amp; GitHub</li>
-          <li>Docker</li>
-          <li>Linux</li>
-          <li>Figma</li>
+          <li>Unit testing</li>
+          <li>Smoke testing</li>
+          <li>End-to-end (E2E)</li>
         </ul>
       </div>
+      <div class="skill-group">
+        <h3>DevOps &amp; Tools</h3>
+        <ul>
+          <li>Docker</li>
+          <li>Git &amp; GitHub</li>
+          <li>Flyway migrations</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Architecture</h3>
+        <ul>
+          <li>Clean Architecture</li>
+          <li>Repository Pattern</li>
+          <li>Dependency Injection</li>
+          <li>nopCommerce plugins</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>AI Practices</h3>
+        <ul>
+          <li>Prompt engineering</li>
+          <li>BMAD Method</li>
+          <li>Model integration (Claude, GPT-4)</li>
+          <li>Copilot · Cursor</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Education</h2>
+    <div class="card">
+      <div class="card-head">
+        <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+        <span class="job-date">2020 — 2026</span>
+      </div>
+      <p>Southeast University, Dhaka · CGPA 3.10 / 4.00</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Certifications</h2>
+    <div class="card">
+      <div class="card-head">
+        <h3>Prompt Engineering Foundations</h3>
+      </div>
+      <p>Brain Station 23 Ltd.</p>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>Cyber Security and Physical Protection</h3>
+      </div>
+      <p>Brain Station 23 Ltd.</p>
     </div>
   </section>
 
   <section class="contact reveal">
     <h2>Contact</h2>
     <p>
-      Open to internships and freelance work. The fastest way to reach me is
-      email — I reply within a day or two.
+      Happy to talk about backend work, .NET, or anything you're building.
+      Email is the fastest way to reach me — I usually reply within a day.
     </p>
-    <a class="cta" href="mailto:you@riazinfo.me">
+    <a class="cta" href="mailto:riazsorkar709@gmail.com">
       Get in touch
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
     </a>
+    <div class="contact-meta">
+      <a href="mailto:riazsorkar709@gmail.com">riazsorkar709@gmail.com</a>
+      <a href="tel:+8801797258484">+880 1797 258484</a>
+      <span>Nikunjo 2, Khilkhet, Dhaka 1229</span>
+    </div>
   </section>
 
+  </main>
+
   <footer>
-    <span>© <span id="year">2026</span> Shakawat Hosen Riaz</span>
+    <span>© <span id="year">2026</span> Md. Shakawat Hosen Riaz</span>
     <span>Built by hand · <a href="https://github.com/riazsorkar/riazinfo.me">Source</a></span>
   </footer>
 
@@ -480,6 +799,16 @@
     const next = isDark ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
+  });
+
+  // No photo file yet? Fall back to initials rather than a broken image.
+  const avatar = document.getElementById('avatar');
+  avatar.addEventListener('error', () => {
+    const initials = document.createElement('div');
+    initials.className = 'avatar';
+    initials.setAttribute('aria-hidden', 'true');
+    initials.textContent = 'SR';
+    avatar.replaceWith(initials);
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
