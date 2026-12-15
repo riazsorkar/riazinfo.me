@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://riazinfo.me/sitemap.xml
