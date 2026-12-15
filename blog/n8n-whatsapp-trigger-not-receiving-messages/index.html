@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n WhatsApp Trigger not receiving messages? 6 causes and how to fix each | Riaz</title>
+<meta name="description" content="Meta's test event reaches n8n, but real WhatsApp messages never start your workflow, and there is no error. Here is how to find the cause and fix it.">
+<meta name="author" content="Md. Shakawat Hosen Riaz">
+<link rel="canonical" href="https://riazinfo.me/blog/n8n-whatsapp-trigger-not-receiving-messages/">
+<meta property="og:title" content="n8n WhatsApp Trigger not receiving messages? 6 causes and how to fix each | Riaz">
+<meta property="og:description" content="Meta's test event reaches n8n, but real WhatsApp messages never start your workflow, and there is no error. Here is how to find the cause and fix it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://riazinfo.me/blog/n8n-whatsapp-trigger-not-receiving-messages/">
+<meta property="og:image" content="https://riazinfo.me/riaz.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="article:published_time" content="2026-12-15">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"n8n WhatsApp Trigger not receiving messages? 6 causes and how to fix each","description":"Meta's test event reaches n8n, but real WhatsApp messages never start your workflow, and there is no error. Here is how to find the cause and fix it.","datePublished":"2026-12-15","dateModified":"2026-12-15","mainEntityOfPage":"https://riazinfo.me/blog/n8n-whatsapp-trigger-not-receiving-messages/","image":"https://riazinfo.me/riaz.jpg","author":{"@type":"Person","name":"Md. Shakawat Hosen Riaz","url":"https://riazinfo.me"},"keywords":"n8n, whatsapp, automation, tutorial"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<button class="toggle" id="themeToggle" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+<div class="wrap">
+<nav class="topbar" aria-label="Site">
+  <a class="home" href="../../"><img src="../../riaz.jpg" alt="" width="28" height="28">Riaz</a>
+  <span class="sep">/</span>
+  <a href="../../blog/">Blog</a>
+</nav>
+<main id="main">
+<article>
+<header class="post-head">
+  <h1>n8n WhatsApp Trigger not receiving messages? 6 causes and how to fix each</h1>
+  <p class="lede">Meta's test event reaches n8n, but real WhatsApp messages never start your workflow, and there is no error. Here is how to find the cause and fix it.</p>
+  <p class="meta"><time datetime="2026-12-15">15 December 2026</time> · 9 min read</p>
+</header>
+<div class="prose">
+<p>You connected WhatsApp to n8n, published the workflow and sent a message from your phone. Nothing happened. There is no execution and no error. Maybe the <strong>Test</strong> button in the Meta App Dashboard even reached n8n, which makes it more confusing.</p>
+<p>In almost every case the message never reached n8n at all. Something on the Meta side, or in the way the trigger was registered, sends it nowhere. There are only a few causes, and you can check each one in a few minutes.</p>
+<p>This guide is for the built-in <strong>WhatsApp Trigger</strong> node with the WhatsApp Cloud API, on n8n Cloud or self-hosted.</p>
+<h2 id="first-match-what-you-see">First: match what you see</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Most likely cause</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nothing reaches n8n, not even Meta&#39;s test event</td>
+<td>Cause 1: wrong credential, or a URL Meta can&#39;t reach</td>
+</tr>
+<tr>
+<td>It works while you test in the editor, then stops after you publish (or the other way round)</td>
+<td>Cause 2: the test and production URLs replace each other</td>
+</tr>
+<tr>
+<td>An error says the Meta app &quot;already has a webhook subscription&quot; or &quot;already sends WhatsApp events to another URL&quot;</td>
+<td>Cause 2</td>
+</tr>
+<tr>
+<td>Meta&#39;s test event arrives, but real messages don&#39;t</td>
+<td>Cause 3 (app not subscribed to your WhatsApp Business Account) or Cause 5 (app in Development mode)</td>
+</tr>
+<tr>
+<td>Other events arrive, such as template updates, but chats don&#39;t</td>
+<td>Cause 4: the trigger isn&#39;t listening for messages</td>
+</tr>
+<tr>
+<td>One message starts three or four executions</td>
+<td>Cause 6: status updates</td>
+</tr>
+</tbody></table>
+<p>Two quick checks before you start:</p>
+<ul>
+<li><strong>Look in the Executions list, not on the canvas.</strong> Runs that arrive through the production URL don&#39;t appear on the editor canvas. Open the workflow&#39;s <strong>Executions</strong> tab.</li>
+<li><strong>Look at the Callback URL in Meta.</strong> In the <a href="https://developers.facebook.com/apps/">Meta App Dashboard</a>, open your app and go to <strong>WhatsApp → Configuration</strong>. (If you created the app with the &quot;Connect with customers through WhatsApp&quot; use case, it&#39;s under <strong>Use cases → Customize → Configuration</strong>.) The <strong>Callback URL</strong> should be your n8n production URL, the one with <code>/webhook/</code> in it. If it contains <code>/webhook-test/</code>, or points to a different server, you already know where to look.</li>
+</ul>
+<h2 id="cause-1-the-wrong-credential-or-a-url-meta-cant-reach">Cause 1: The wrong credential, or a URL Meta can&#39;t reach</h2>
+<p>The WhatsApp Trigger uses a different credential from the node that sends messages:</p>
+<ul>
+<li>The <strong>WhatsApp Business Cloud</strong> node (sending) uses an access token and a Business Account ID.</li>
+<li>The <strong>WhatsApp Trigger</strong> uses an OAuth2 credential: your <strong>App ID</strong> as the <strong>Client ID</strong> and your <strong>App Secret</strong> as the <strong>Client Secret</strong>. Both are under <strong>App settings → Basic</strong> in your Meta app.</li>
+</ul>
+<p>Make sure the trigger&#39;s credential comes from the same Meta app that your WhatsApp number is set up in.</p>
+<p>If you self-host n8n, Meta must be able to reach your webhook from the internet:</p>
+<ul>
+<li>The URL must use <code>https://</code> with a valid certificate. Meta doesn&#39;t accept self-signed certificates, and <code>localhost</code> will never work.</li>
+<li>If n8n runs behind a reverse proxy such as Nginx, Caddy or Traefik, set <code>N8N_WEBHOOK_URL</code> to your public address, for example <code>https://n8n.example.com/</code>, and set <code>N8N_PROXY_HOPS=1</code>. Versions before 2.35 use <code>WEBHOOK_URL</code> instead. Without it, n8n builds the webhook URL from <code>N8N_PROTOCOL</code>, <code>N8N_HOST</code> and <code>N8N_PORT</code>. Behind a proxy that gives the wrong address, and n8n registers that wrong address with Meta.</li>
+</ul>
+<p>Open the trigger node and look at the production URL it shows. If it starts with <code>localhost</code> or contains <code>:5678</code>, fix this first.</p>
+<h2 id="cause-2-the-test-url-and-the-production-url-keep-replacing-each-other">Cause 2: The test URL and the production URL keep replacing each other</h2>
+<p>Meta allows <strong>one webhook URL per app</strong>. The WhatsApp Trigger has two URLs:</p>
+<ul>
+<li>a <strong>test URL</strong> (<code>/webhook-test/...</code>), used when you click <strong>Listen for test event</strong> or <strong>Execute step</strong></li>
+<li>a <strong>production URL</strong> (<code>/webhook/...</code>), used when the workflow is published</li>
+</ul>
+<p>Meta only sends events to whichever URL was registered last. A common story: you publish the workflow, then click <strong>Execute step</strong> on the trigger to test a change. The test URL takes the slot, the production URL stops receiving, and real messages seem to vanish.</p>
+<p>The same rule means <strong>only one workflow can use the WhatsApp Trigger for a given Meta app</strong>. A second workflow, or a second n8n instance using the same app, competes for the same slot. That is usually what this error means when you publish:</p>
+<blockquote>
+<p>The WhatsApp App ID … already has a webhook subscription. Delete it or use another App before executing the trigger.</p>
+</blockquote>
+<p>Newer n8n versions word it more clearly: &quot;The Meta app … already sends WhatsApp events to another URL, for example a trigger in another workflow.&quot;</p>
+<p>To fix it:</p>
+<ol>
+<li>Stop any test listener in the editor.</li>
+<li><strong>Unpublish</strong> the workflow, then <strong>Publish</strong> it again. On older versions, switch <strong>Active</strong> off and on. n8n registers the production URL again.</li>
+<li>Don&#39;t click <strong>Execute step</strong> on the trigger of a published workflow.</li>
+<li>If another workflow also has a WhatsApp Trigger on the same Meta app, remove that trigger, or move that workflow to its own Meta app with its own number.</li>
+</ol>
+<p>To test changes without breaking production, use pinned data instead of the test listener. Open one real execution from the <strong>Executions</strong> tab, open the trigger, and copy its output in <strong>JSON</strong> view. Back in the editor, open the trigger&#39;s <strong>OUTPUT</strong> panel, select <strong>Edit</strong>, paste the data and save. n8n pins it, and you can test the rest of the workflow against it without clicking <strong>Listen for test event</strong>, so the production URL keeps its slot.</p>
+<h2 id="cause-3-your-meta-app-isnt-subscribed-to-your-whatsapp-business-account">Cause 3: Your Meta app isn&#39;t subscribed to your WhatsApp Business Account</h2>
+<p>This is the cause that catches most people. n8n&#39;s own documentation now describes it.</p>
+<p>Meta has two separate settings here:</p>
+<ul>
+<li><strong>The app&#39;s webhook</strong>: where your app&#39;s webhooks are sent (the Callback URL). n8n sets this when you publish.</li>
+<li><strong>The WABA subscription</strong>: which WhatsApp Business Accounts (WABAs) send their webhooks to your app. n8n does <strong>not</strong> set this.</li>
+</ul>
+<p>If your app isn&#39;t subscribed to the WABA that owns your number, messages never reach n8n, and no error appears anywhere. Meta&#39;s test event still arrives, because it doesn&#39;t come from your WABA. So a passing test proves nothing here.</p>
+<p>To check it:</p>
+<ol>
+<li>In the Meta App Dashboard, go to <strong>WhatsApp → API Setup</strong> and copy the <strong>WhatsApp Business Account ID</strong>. Don&#39;t use the Phone number ID.</li>
+<li>Get an access token for the same app with the <code>whatsapp_business_management</code> permission. The easiest way is the <a href="https://developers.facebook.com/tools/explorer/">Graph API Explorer</a>: pick your app under <strong>Meta App</strong>, add the permission, and generate a token.</li>
+<li>List the apps subscribed to your WABA:</li>
+</ol>
+<pre><code class="language-bash">curl &#39;https://graph.facebook.com/v27.0/&lt;WABA_ID&gt;/subscribed_apps&#39; \
+  -H &#39;Authorization: Bearer &lt;ACCESS_TOKEN&gt;&#39;
+</code></pre>
+<p>Each subscribed app appears in <code>data</code>, with its ID in <code>whatsapp_business_api_data.id</code>. Compare it with your App ID, which is the Client ID in your n8n credential. If the response is <code>{&quot;data&quot;: []}</code>, or your App ID isn&#39;t in the list, you&#39;ve found the problem.</p>
+<ol start="4">
+<li>Subscribe your app. This request needs no body:</li>
+</ol>
+<pre><code class="language-bash">curl -X POST &#39;https://graph.facebook.com/v27.0/&lt;WABA_ID&gt;/subscribed_apps&#39; \
+  -H &#39;Authorization: Bearer &lt;ACCESS_TOKEN&gt;&#39;
+</code></pre>
+<p>A successful request returns <code>{&quot;success&quot;: true}</code>. Run the first request again to confirm your app is listed, then send a real message to your number.</p>
+<p>You can run both requests in Graph API Explorer without curl. Choose GET or POST and enter <code>&lt;WABA_ID&gt;/subscribed_apps</code> as the path.</p>
+<p>Two more things to watch:</p>
+<ul>
+<li><strong>An old override.</strong> If your app&#39;s entry in that list has an <code>override_callback_uri</code>, Meta sends message webhooks for that account to that URL instead of to n8n. It can be left over from another tool or partner that used the account before. A POST without a body removes it, so if another live system still depends on that override, check with whoever set it up first. A phone number can also have its own override, and that one takes priority over both.</li>
+<li><strong>Don&#39;t send a DELETE request to <code>subscribed_apps</code></strong> to fix the &quot;already has a webhook subscription&quot; error from Cause 2. That error is about the app&#39;s webhook, not this subscription. Deleting this subscription unsubscribes your app, and Meta stops sending you messages altogether.</li>
+</ul>
+<h2 id="cause-4-the-trigger-isnt-listening-for-messages">Cause 4: The trigger isn&#39;t listening for messages</h2>
+<p>In the WhatsApp Trigger, <strong>Trigger On</strong> must include <strong>Messages</strong>. If you only picked something like <em>Message Template Status Update</em>, normal chats won&#39;t start the workflow. n8n subscribes your app to exactly the events you pick, and Meta only sends events you are subscribed to.</p>
+<p>After changing it, unpublish and publish again. Then open <strong>WhatsApp → Configuration</strong> in Meta and check that <code>messages</code> shows as subscribed under <strong>Webhook fields</strong>.</p>
+<h2 id="cause-5-your-meta-app-is-still-in-development-mode">Cause 5: Your Meta app is still in Development mode</h2>
+<p>Meta&#39;s own troubleshooting steps say to make sure your app is in <strong>Live</strong> mode, because some webhooks are not sent while an app is in Development mode.</p>
+<p>To switch, open <strong>App settings → Basic</strong>, add a <strong>Privacy Policy URL</strong> and a <strong>Terms of Service URL</strong>, and save. Both must open real pages. Then switch <strong>App Mode</strong> to <strong>Live</strong>. Some newer dashboards show this as a <strong>Publish</strong> step instead.</p>
+<h2 id="cause-6-one-message-starts-several-executions">Cause 6: One message starts several executions</h2>
+<p>This isn&#39;t a &quot;no messages&quot; problem, but it often appears right after you fix the others.</p>
+<p>Meta&#39;s <code>messages</code> webhook carries two kinds of events: messages that people send you, and status updates for messages you send (sent, delivered, read). By default the n8n trigger runs for both. So every reply your bot sends can start two or three more executions. A workflow that expects an incoming message then fails or behaves strangely on them.</p>
+<p>The fix is in the trigger itself. Open <strong>Options → Receive Message Status Updates</strong> and keep only the statuses you need. If you remove all of them, n8n ignores status updates, and only real messages start the workflow.</p>
+<p>Meta can also deliver the same webhook more than once. It retries for up to 7 days when it doesn&#39;t get a 200 response. If your workflow does something costly, like calling an AI model or creating an order, save each message <code>id</code> and skip the ones you&#39;ve already handled.</p>
+<h2 id="quick-checklist">Quick checklist</h2>
+<ul>
+<li>The trigger uses the OAuth2 credential (App ID and App Secret) from the same Meta app as your number.</li>
+<li>The production URL is public <code>https://</code>, with no <code>localhost</code> and no <code>:5678</code>.</li>
+<li>The Callback URL in Meta is your <code>/webhook/</code> production URL, not <code>/webhook-test/</code>.</li>
+<li>Only one workflow uses the WhatsApp Trigger on this Meta app.</li>
+<li>Your app appears in <code>GET /&lt;WABA_ID&gt;/subscribed_apps</code>, with no unexpected override.</li>
+<li><strong>Trigger On</strong> includes <strong>Messages</strong>.</li>
+<li>The Meta app is Live.</li>
+<li>Status updates are filtered, and duplicate messages are skipped.</li>
+</ul>
+<h2 id="still-stuck">Still stuck?</h2>
+<p>Check that the WABA you subscribed in Cause 3 is the one that owns the number you&#39;re messaging. A business portfolio can hold several WhatsApp Business Accounts, and Meta&#39;s test number lives in its own test account, so it&#39;s easy to subscribe the wrong one.</p>
+<p>If you self-host, watch your reverse proxy&#39;s access log while you send a message. If no POST from Meta arrives, the problem is still on the Meta side (Causes 2 to 5). If a POST arrives but n8n shows no execution, the problem is between your proxy and n8n.</p>
+<p>I build WhatsApp chatbots and n8n automations for businesses, including the Meta setup that usually goes wrong. <a href="https://www.fiverr.com/riazcse/build-a-custom-ai-chatbot-for-website-and-whatsapp-trained-on-your-data">Send me the details on Fiverr</a> and I&#39;ll confirm the price and time before you order. For other n8n workflows, see my <a href="https://www.fiverr.com/riazcse/fix-wordpress-bugs-errors-wordpress-issues-or-big-problems">n8n automation gig</a>.</p>
+
+<p class="note">I wrote this with help from Claude (AI) and checked every step against the official docs.</p>
+</div>
+</article>
+<aside class="author" aria-label="About the author">
+  <img src="../../riaz.jpg" alt="Md. Shakawat Hosen Riaz" width="56" height="56">
+  <div>
+    <h2>Written by Riaz</h2>
+    <p>Software engineer in Dhaka. I build AI apps, chatbots and n8n automations, and fix apps built with Lovable, Bolt, Replit and Cursor.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://www.fiverr.com/riazcse">Hire me on Fiverr</a>
+      <a class="btn" href="https://linkedin.com/in/riazsorkar">Message me on LinkedIn</a>
+    </div>
+  </div>
+</aside>
+</main>
+<footer>
+  <span>© 2026 Md. Shakawat Hosen Riaz</span>
+  <span><a href="../../">riazinfo.me</a> · <a href="https://www.fiverr.com/riazcse">Fiverr</a> · <a href="https://linkedin.com/in/riazsorkar">LinkedIn</a></span>
+</footer>
+</div>
+<script>
+document.getElementById('themeToggle').addEventListener('click', function () {
+  var root = document.documentElement;
+  var dark = root.getAttribute('data-theme') === 'dark' || (!root.hasAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  var next = dark ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+});
+</script>
+</body>
+</html>
